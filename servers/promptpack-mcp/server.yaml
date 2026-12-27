@@ -1,0 +1,27 @@
+name: promptpack-mcp
+image: mcp/promptpack-mcp
+type: server
+meta:
+  category: devops
+  tags:
+    - prompt
+    - llm
+    - security
+    - csv
+    - xlsx
+about:
+  title: PromptPack & SKU Guard MCP
+  description: Offline zero-dependency MCP server to bundle prompts, redact secrets and PII, audit CSV SKUs, and export lossless XLSX workbooks.
+  icon: https://avatars.githubusercontent.com/u/166024104?v=4
+source:
+  project: https://github.com/ZhangPerry/promptpack-mcp
+  commit: e37449a06399e9a93744dc576de7044e756a7e17
+  dockerfile: Dockerfile
+run:
+  disableNetwork: true
+config:
+  description: Optional one-time offline Pro key (PPPRO-XXXX-XXXX-XXXX) to unlock batch workspace packing and lossless XLSX export.
+  secrets:
+    - name: promptpack-mcp.pro_key
+      env: PROMPTPACK_PRO_KEY
+      example: ""
